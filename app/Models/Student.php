@@ -66,6 +66,11 @@ class Student extends Model
         return $this->belongsToMany(Achievement::class, 'achievement_student')->withTimestamps();
     }
 
+    public function grades(): HasMany
+    {
+        return $this->hasMany(Grade::class);
+    }
+
     /**
      * Ambil daftar siswa berprestasi teratas berdasarkan jumlah prestasi terbanyak,
      * tingkat kejuaraan tertinggi, dan tanggal diraih terbaru.

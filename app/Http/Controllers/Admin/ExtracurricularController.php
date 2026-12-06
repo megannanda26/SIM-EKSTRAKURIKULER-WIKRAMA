@@ -187,23 +187,32 @@ class ExtracurricularController extends Controller
     {
         $validated = $this->validateExtracurricular($request, $extracurricular->id);
 
+        $oldImage = $extracurricular->image;
+        $imageReplaced = false;
+
         if ($request->hasFile('image')) {
-            // Hapus gambar lama jika ada
-            if ($extracurricular->image) {
-                Storage::disk('public')->delete($extracurricular->image);
-            }
             $validated['image'] = $request->file('image')->store('extracurriculars', 'public');
-        }
-
-        // Hapus gambar jika checkbox "hapus gambar" dicentang
-        if ($request->boolean('remove_image') && ! $request->hasFile('image')) {
-            if ($extracurricular->image) {
-                Storage::disk('public')->delete($extracurricular->image);
-            }
+            $imageReplaced = true;
+        } elseif ($request->boolean('remove_image')) {
             $validated['image'] = null;
+            $imageReplaced = true;
         }
 
-        $extracurricular->update($validated);
+        try {
+            $extracurricular->update($validated);
+        } catch (\Throwable $exception) {
+            // Update gagal: buang file baru agar tidak menjadi file yatim.
+            if ($imageReplaced && ! empty($validated['image'])) {
+                Storage::disk('public')->delete($validated['image']);
+            }
+
+            throw $exception;
+        }
+
+        // Hapus gambar lama hanya setelah data berhasil diperbarui.
+        if ($imageReplaced && $oldImage) {
+            Storage::disk('public')->delete($oldImage);
+        }
 
         if ($extracurricular->isPramuka()) {
             $this->enrollAllGradeTenStudents();

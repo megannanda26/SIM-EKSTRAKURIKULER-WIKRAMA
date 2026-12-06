@@ -107,6 +107,11 @@ class Extracurricular extends Model
         return $this->hasMany(Achievement::class);
     }
 
+    public function grades(): HasMany
+    {
+        return $this->hasMany(Grade::class);
+    }
+
     /**
      * Tentukan apakah ekstrakurikuler ini adalah ekskul wajib Pramuka.
      */

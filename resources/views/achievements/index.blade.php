@@ -66,7 +66,7 @@
 
                     <div class="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
                         <span class="font-medium text-slate-500">
-                            👥 {{ $item->students->count() }} Siswa Terlibat
+                            {{ $item->students->count() }} Siswa 
                         </span>
                         <span class="font-bold text-indigo-600 group-hover:translate-x-0.5 transition-transform">
                             Lihat Detail &rarr;

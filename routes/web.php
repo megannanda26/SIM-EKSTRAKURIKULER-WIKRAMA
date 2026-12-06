@@ -3,10 +3,12 @@
 use App\Http\Controllers\AchievementController;
 use App\Http\Controllers\Admin\AchievementController as AdminAchievementController;
 use App\Http\Controllers\Admin\ExtracurricularController as AdminExtracurricularController;
+use App\Http\Controllers\Admin\GradingPeriodController as AdminGradingPeriodController;
 use App\Http\Controllers\Admin\RegistrationController as AdminRegistrationController;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\GradeController;
 use App\Http\Controllers\Instructor\ActivityController as InstructorActivityController;
 use App\Http\Controllers\Instructor\AttendanceController as InstructorAttendanceController;
 use App\Http\Controllers\Student\AttendanceController as StudentAttendanceController;
@@ -82,6 +84,17 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     // Manajemen Prestasi Kejuaraan
     Route::resource('achievements', AdminAchievementController::class);
 
+    // Penilaian Akhir Semester Ekskul
+    Route::get('/grading-periods', [AdminGradingPeriodController::class, 'index'])->name('grading-periods.index');
+    Route::post('/grading-periods', [AdminGradingPeriodController::class, 'store'])->name('grading-periods.store');
+    Route::patch('/grading-periods/{grading_period}/activate', [AdminGradingPeriodController::class, 'activate'])->name('grading-periods.activate');
+    Route::delete('/grading-periods/{grading_period}', [AdminGradingPeriodController::class, 'destroy'])->name('grading-periods.destroy');
+    Route::get('/grades', [GradeController::class, 'index'])->name('grades.index');
+    Route::post('/grades', [GradeController::class, 'store'])->name('grades.store');
+    Route::post('/grades/lock', [GradeController::class, 'lock'])->name('grades.lock');
+    Route::delete('/grades/lock', [GradeController::class, 'unlock'])->name('grades.unlock');
+    Route::get('/grades/export', [GradeController::class, 'export'])->name('grades.export');
+
     // Manajemen Akun Pengguna (Siswa & Instruktur)
     Route::get('/users/template', [AdminUserController::class, 'template'])->name('users.template');
     Route::get('/users/import', [AdminUserController::class, 'importForm'])->name('users.import.form');
@@ -99,6 +112,10 @@ Route::middleware(['auth', 'role:instructor'])->prefix('instructor')->name('inst
     Route::get('/activities/{activity}/attendance', [InstructorAttendanceController::class, 'show'])->name('attendances.show');
     Route::post('/activities/{activity}/attendance', [InstructorAttendanceController::class, 'store'])->name('attendances.store');
     Route::get('/activities/{activity}/attendance/export', [InstructorAttendanceController::class, 'export'])->name('attendances.export');
+
+    // Penilaian Akhir Semester
+    Route::get('/grades', [GradeController::class, 'index'])->name('grades.index');
+    Route::post('/grades', [GradeController::class, 'store'])->name('grades.store');
 });
 
 // Rute Khusus Siswa (Student)

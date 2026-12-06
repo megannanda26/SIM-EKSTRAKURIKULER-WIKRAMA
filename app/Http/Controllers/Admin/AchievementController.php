@@ -51,7 +51,7 @@ class AchievementController extends Controller
                 })
                 ->addColumn('event_with_description', function (Achievement $achievement): string {
                     $studentsBadge = $achievement->students_count > 0
-                        ? '<div class="mt-1"><span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200/80">👥 '.(int) $achievement->students_count.' Siswa Terlibat</span></div>'
+                        ? '<div class="mt-1"><span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200/80"> '.(int) $achievement->students_count.' Siswa</span></div>'
                         : '';
 
                     return '<div class="font-bold text-slate-900">'.e($achievement->event_name).'</div>'
@@ -212,24 +212,33 @@ class AchievementController extends Controller
         $studentIds = $validated['student_ids'] ?? [];
         unset($validated['student_ids']);
 
+        $oldImage = $achievement->image;
+        $imageReplaced = false;
+
         if ($request->hasFile('image')) {
-            // Hapus gambar lama jika ada
-            if ($achievement->image) {
-                Storage::disk('public')->delete($achievement->image);
-            }
             $validated['image'] = $request->file('image')->store('achievements', 'public');
-        }
-
-        // Hapus gambar jika checkbox "hapus gambar" dicentang
-        if ($request->boolean('remove_image') && ! $request->hasFile('image')) {
-            if ($achievement->image) {
-                Storage::disk('public')->delete($achievement->image);
-            }
+            $imageReplaced = true;
+        } elseif ($request->boolean('remove_image')) {
             $validated['image'] = null;
+            $imageReplaced = true;
         }
 
-        $achievement->update($validated);
-        $achievement->students()->sync($studentIds);
+        try {
+            $achievement->update($validated);
+            $achievement->students()->sync($studentIds);
+        } catch (\Throwable $exception) {
+            // Update gagal: buang file baru agar tidak menjadi file yatim.
+            if ($imageReplaced && ! empty($validated['image'])) {
+                Storage::disk('public')->delete($validated['image']);
+            }
+
+            throw $exception;
+        }
+
+        // Hapus gambar lama hanya setelah data berhasil diperbarui.
+        if ($imageReplaced && $oldImage) {
+            Storage::disk('public')->delete($oldImage);
+        }
 
         return redirect()->route('admin.achievements.index')
             ->with('success', 'Data prestasi berhasil diperbarui!');

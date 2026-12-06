@@ -7,6 +7,7 @@
     <title>{{ $title ?? 'SIM Ekstrakurikuler - Portal Kesiswaan & Prestasi' }}</title>
 
     <!-- Google Fonts: Plus Jakarta Sans -->
+     <link rel="icon" type="image/png" href="{{ asset('images/smkwikrama.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">

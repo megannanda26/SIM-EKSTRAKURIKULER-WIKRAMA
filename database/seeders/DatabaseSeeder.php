@@ -20,6 +20,7 @@ class DatabaseSeeder extends Seeder
             ExtracurricularSeeder::class,
             StudentSeeder::class,
             AchievementSeeder::class,
+            GradingPeriodSeeder::class,
         ]);
     }
 }

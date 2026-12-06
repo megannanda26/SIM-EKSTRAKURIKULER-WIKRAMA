@@ -205,6 +205,34 @@
                             </a>
                         </li>
                         <li>
+                            <a href="{{ route('admin.grades.index') }}"
+                                class="sidebar-nav-item flex items-center h-10 px-2.5 rounded-xl text-sm font-semibold transition-all group relative {{ request()->routeIs('admin.grades.*') ? 'bg-blue-900 text-white shadow-xs' : 'text-slate-600 hover:text-blue-900 hover:bg-slate-100' }}">
+                                <div class="w-7 h-7 flex items-center justify-center shrink-0">
+                                    <svg class="w-5 h-5 {{ request()->routeIs('admin.grades.*') ? 'text-amber-400' : 'text-slate-400 group-hover:text-blue-900' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+                                    </svg>
+                                </div>
+                                <span class="sidebar-text ml-2.5 truncate">Penilaian Siswa</span>
+                                <div class="sidebar-tooltip absolute left-full ml-3 px-2.5 py-1.5 bg-slate-900 text-white text-xs font-semibold rounded-lg shadow-xl whitespace-nowrap z-50 pointer-events-none hidden">
+                                    Penilaian Siswa
+                                </div>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{{ route('admin.grading-periods.index') }}"
+                                class="sidebar-nav-item flex items-center h-10 px-2.5 rounded-xl text-sm font-semibold transition-all group relative {{ request()->routeIs('admin.grading-periods.*') ? 'bg-blue-900 text-white shadow-xs' : 'text-slate-600 hover:text-blue-900 hover:bg-slate-100' }}">
+                                <div class="w-7 h-7 flex items-center justify-center shrink-0">
+                                    <svg class="w-5 h-5 {{ request()->routeIs('admin.grading-periods.*') ? 'text-amber-400' : 'text-slate-400 group-hover:text-blue-900' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+                                    </svg>
+                                </div>
+                                <span class="sidebar-text ml-2.5 truncate">Semester Penilaian</span>
+                                <div class="sidebar-tooltip absolute left-full ml-3 px-2.5 py-1.5 bg-slate-900 text-white text-xs font-semibold rounded-lg shadow-xl whitespace-nowrap z-50 pointer-events-none hidden">
+                                    Semester Penilaian
+                                </div>
+                            </a>
+                        </li>
+                        <li>
                             <a href="{{ route('admin.users.index') }}"
                                 class="sidebar-nav-item flex items-center h-10 px-2.5 rounded-xl text-sm font-semibold transition-all group relative {{ request()->routeIs('admin.users.*') ? 'bg-blue-900 text-white shadow-xs' : 'text-slate-600 hover:text-blue-900 hover:bg-slate-100' }}">
                                 <div class="w-7 h-7 flex items-center justify-center shrink-0">
@@ -256,6 +284,20 @@
                                 <span class="sidebar-text ml-2.5 truncate">Kegiatan & Presensi</span>
                                 <div class="sidebar-tooltip absolute left-full ml-3 px-2.5 py-1.5 bg-slate-900 text-white text-xs font-semibold rounded-lg shadow-xl whitespace-nowrap z-50 pointer-events-none hidden">
                                     Kegiatan & Presensi
+                                </div>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{{ route('instructor.grades.index') }}"
+                                class="sidebar-nav-item flex items-center h-10 px-2.5 rounded-xl text-sm font-semibold transition-all group relative {{ request()->routeIs('instructor.grades.*') ? 'bg-blue-900 text-white shadow-xs' : 'text-slate-600 hover:text-blue-900 hover:bg-slate-100' }}">
+                                <div class="w-7 h-7 flex items-center justify-center shrink-0">
+                                    <svg class="w-5 h-5 {{ request()->routeIs('instructor.grades.*') ? 'text-amber-400' : 'text-slate-400 group-hover:text-blue-900' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+                                    </svg>
+                                </div>
+                                <span class="sidebar-text ml-2.5 truncate">Penilaian Siswa</span>
+                                <div class="sidebar-tooltip absolute left-full ml-3 px-2.5 py-1.5 bg-slate-900 text-white text-xs font-semibold rounded-lg shadow-xl whitespace-nowrap z-50 pointer-events-none hidden">
+                                    Penilaian Siswa
                                 </div>
                             </a>
                         </li>

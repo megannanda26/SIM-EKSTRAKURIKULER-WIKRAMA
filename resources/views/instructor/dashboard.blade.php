@@ -7,10 +7,16 @@
             <h1 class="text-2xl sm:text-3xl font-bold text-slate-900">Dashboard Pembina</h1>
             <p class="text-sm text-slate-600 mt-1">Selamat datang, {{ $user->name }}. Kelola kegiatan dan absensi ekskul binaan Anda.</p>
         </div>
-        <a href="{{ route('instructor.activities.index') }}"
-            class="inline-flex items-center px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold rounded-xl shadow-sm transition-colors">
-         Kelola Kegiatan & Presensi
-        </a>
+        <div class="flex flex-wrap items-center gap-2">
+            <a href="{{ route('instructor.grades.index') }}"
+                class="inline-flex items-center px-4 py-2.5 bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-sm font-semibold rounded-xl shadow-xs transition-colors">
+                Penilaian Siswa
+            </a>
+            <a href="{{ route('instructor.activities.index') }}"
+                class="inline-flex items-center px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold rounded-xl shadow-sm transition-colors">
+                Kelola Kegiatan & Presensi
+            </a>
+        </div>
     </div>
 
     {{-- Daftar Ekskul yang Dibina --}}
@@ -36,12 +42,18 @@
                             <p class="text-sm text-slate-600 mt-2 line-clamp-2">{{ $ekskul->description ?? 'Tidak ada deskripsi.' }}</p>
                         </div>
 
-                        <div class="mt-5 pt-4 border-t border-slate-200 flex items-center justify-between">
+                        <div class="mt-5 pt-4 border-t border-slate-200 flex items-center justify-between gap-2">
                             <span class="text-xs text-slate-500">{{ $ekskul->activities_count }} Pertemuan</span>
-                            <a href="{{ route('instructor.activities.create') }}"
-                                class="text-xs font-semibold text-indigo-600 hover:text-indigo-800">
-                                + Buat Pertemuan &rarr;
-                            </a>
+                            <div class="flex items-center gap-3">
+                                <a href="{{ route('instructor.grades.index', ['extracurricular_id' => $ekskul->id]) }}"
+                                    class="text-xs font-semibold text-emerald-700 hover:text-emerald-900">
+                                    Input Nilai
+                                </a>
+                                <a href="{{ route('instructor.activities.create') }}"
+                                    class="text-xs font-semibold text-indigo-600 hover:text-indigo-800">
+                                    + Buat Pertemuan &rarr;
+                                </a>
+                            </div>
                         </div>
                     </div>
                 @endforeach

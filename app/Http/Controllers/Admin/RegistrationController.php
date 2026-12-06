@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Extracurricular;
 use App\Models\ExtracurricularStudent;
+use App\Models\Student;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -124,7 +125,7 @@ class RegistrationController extends Controller
                 ->orderColumn('full_name', function ($query, $order): void {
                     $direction = strtolower($order) === 'desc' ? 'desc' : 'asc';
                     $query->orderBy(
-                        \App\Models\Student::select('full_name')
+                        Student::select('full_name')
                             ->whereColumn('students.id', 'extracurricular_student.student_id')
                             ->limit(1),
                         $direction
